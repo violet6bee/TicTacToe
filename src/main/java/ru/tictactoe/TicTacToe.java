@@ -4,6 +4,10 @@ public class TicTacToe {
     private String[][] field;
     private String player;
 
+    public String getPlayer() {
+        return player;
+    }
+
     public TicTacToe() {
         newGame();
     }
@@ -73,11 +77,15 @@ public class TicTacToe {
         String result = checkGame();
 
         if (result != null) {
-            return "Game was ended";
+            return "Игра окончена";
+        }
+
+        if (x < 1 || x > 3 || y < 1 || y > 3) {
+            return "Неправильные координаты. Введите числа от 1 до 3";
         }
 
         if (!field[x - 1][y - 1].equals("-")) {
-            return "Cell " + x + ", " + y + " is already occupied";
+            return "Выбранная координата " + x + ", " + y + " уже занята";
         }
 
         field[x - 1][y - 1] = player;
@@ -85,16 +93,16 @@ public class TicTacToe {
         String after = checkGame();
 
         if ("X".equals(after)) {
-            return "Player X won";
+            return "Игрок X выиграл";
         } else if ("0".equals(after)) {
-            return "Player 0 won";
+            return "Игрок 0 выиграл";
         } else if ("D".equals(after)) {
-            return "Draw";
+            return "Ничья";
         } else if (player.equals("X")){
             player = "0";
         } else if (player.equals("0")) {
             player ="X";
         }
-        return "Move completed";
+        return "Координата поставлена";
     }
 }
